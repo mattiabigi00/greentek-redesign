@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greentek – Proposta B · Capacità operativa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#101813; --ink-2:#18241D; --ink-3:#22302A;
+  --leaf:#7FB241; --leaf-d:#5F8F2A; --sand:#F2F1EC; --line:#E2E1DA;
+  --muted:#5D6660; --white:#fff; --max:1240px; --r:10px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:400 17px/1.6 Inter,system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{font-family:Archivo,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.05}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+.kicker{font:700 12.5px/1 Archivo;letter-spacing:.16em;text-transform:uppercase;color:var(--leaf-d)}
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 15.5px/1 Inter;padding:16px 22px;border-radius:8px;transition:background .2s}
+.btn-leaf{background:var(--leaf);color:var(--ink)}
+.btn-leaf:hover{background:#8FC24F}
+.btn-line{border:1.5px solid rgba(255,255,255,.35);color:#fff}
+.draft{background:#FFF7E0;color:#6B5310;font-size:13px;text-align:center;padding:7px 12px}
+
+/* header */
+header{position:absolute;left:0;right:0;z-index:10}
+.topbar{border-bottom:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.75);font-size:13.5px}
+.topbar .wrap{display:flex;justify-content:space-between;height:40px;align-items:center}
+.topbar b{color:#fff;font-weight:600}
+.nav{display:flex;align-items:center;justify-content:space-between;height:78px;color:#fff}
+.nav img{height:34px}
+.menu{display:flex;gap:28px;font-size:15px;font-weight:500;opacity:.9}
+.nav .btn{padding:12px 18px;font-size:14.5px}
+
+/* hero */
+.hero{position:relative;min-height:760px;color:#fff;display:flex;align-items:flex-end;padding-bottom:64px;background:var(--ink)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.62}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,18,13,.92) 0%,rgba(10,18,13,.55) 55%,rgba(10,18,13,.2) 100%)}
+.hero .wrap{position:relative;z-index:2;width:100%;display:grid;grid-template-columns:1.25fr .8fr;gap:56px;align-items:end}
+.hero h1{font-size:clamp(40px,4.6vw,64px);font-weight:800;letter-spacing:-.03em;margin:18px 0 22px}
+.hero h1 em{font-style:normal;color:var(--leaf)}
+.hero p{font-size:19px;color:rgba(255,255,255,.82);max-width:46ch}
+.hero .kicker{color:var(--leaf)}
+.quick{background:#fff;color:var(--ink);border-radius:14px;padding:26px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.quick h3{font-size:21px;margin-bottom:4px}
+.quick p{font-size:14px;color:var(--muted);margin-bottom:16px}
+.quick select,.quick input{width:100%;font:inherit;font-size:15px;padding:13px 14px;border:1px solid var(--line);border-radius:8px;margin-bottom:10px;background:#fff}
+.quick .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quick .btn{width:100%;justify-content:center;margin-top:4px}
+.quick small{display:block;text-align:center;font-size:12.5px;color:var(--muted);margin-top:10px}
+
+/* stats strip */
+.strip{background:var(--ink);color:#fff}
+.strip .wrap{display:grid;grid-template-columns:repeat(5,1fr)}
+.strip div.s{padding:34px 22px;border-right:1px solid rgba(255,255,255,.1)}
+.strip div.s:first-child{padding-left:0}
+.strip div.s:last-child{border:0}
+.strip b{display:block;font:800 40px/1 Archivo;letter-spacing:-.02em}
+.strip b small{font-size:18px;color:var(--leaf);margin-left:2px}
+.strip span{display:block;font-size:14px;color:rgba(255,255,255,.65);margin-top:10px}
+
+section{padding:100px 0}
+.head{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-bottom:52px;align-items:end}
+.head h2{font-size:clamp(34px,3.8vw,52px);margin-top:14px}
+.head p{color:var(--muted);font-size:18px}
+
+/* compare */
+.compare{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.compare>div{padding:36px}
+.compare .bad{background:var(--sand)}
+.compare .good{background:var(--ink-2);color:#fff}
+.compare h3{font-size:24px;margin-bottom:20px}
+.compare ul{list-style:none;display:grid;gap:14px}
+.compare li{display:flex;gap:14px;font-size:16px}
+.compare .bad li::before{content:"✕";color:#B0574A;font-weight:700}
+.compare .good li::before{content:"✓";color:var(--leaf);font-weight:700}
+.compare .good li{color:rgba(255,255,255,.88)}
+
+/* sectors */
+.sectors{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.sector{border:1px solid var(--line);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:10px;transition:border-color .2s,transform .2s;background:#fff}
+.sector:hover{border-color:var(--leaf-d);transform:translateY(-2px)}
+.sector .ico{width:44px;height:44px;border-radius:8px;background:#EEF5E6;display:grid;place-items:center;color:var(--leaf-d);font:800 15px Archivo}
+.sector h3{font-size:21px;margin-top:6px}
+.sector p{font-size:15px;color:var(--muted)}
+.sector .lnk{margin-top:auto;padding-top:10px;font-weight:600;font-size:14.5px;color:var(--leaf-d)}
+
+/* fleet */
+.fleet{background:var(--ink);color:#fff}
+.fleet .head p{color:rgba(255,255,255,.7)}
+.fleet .kicker{color:var(--leaf)}
+.fleet-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:260px 260px;gap:14px}
+.fleet-grid figure{position:relative;border-radius:var(--r);overflow:hidden}
+.fleet-grid figure:first-child{grid-row:span 2}
+.fleet-grid img{width:100%;height:100%;object-fit:cover}
+.fleet-grid figcaption{position:absolute;left:14px;bottom:14px;background:rgba(10,18,13,.8);padding:8px 12px;border-radius:6px;font-size:13.5px}
+.inv{display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin-top:34px;border-top:1px solid rgba(255,255,255,.14)}
+.inv div{padding:22px 10px 0 0}
+.inv b{display:block;font:800 32px/1 Archivo;color:var(--leaf)}
+.inv span{font-size:14px;color:rgba(255,255,255,.7)}
+
+/* report */
+.report{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
+.app{background:var(--sand);border-radius:16px;padding:22px;border:1px solid var(--line)}
+.app-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.app-h b{font:700 17px Archivo}
+.pill{font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px}
+.p-ok{background:#E3F0D3;color:#3F6A18}.p-pl{background:#fff;color:var(--muted);border:1px solid var(--line)}.p-al{background:#FBE7D9;color:#9A4B1D}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.kpis div{background:#fff;border-radius:10px;padding:14px;border:1px solid var(--line)}
+.kpis b{font:800 24px/1 Archivo;display:block}
+.kpis span{font-size:12.5px;color:var(--muted)}
+.rows{background:#fff;border-radius:10px;border:1px solid var(--line)}
+.rows div{display:grid;grid-template-columns:70px 1fr auto;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);font-size:14px;align-items:center}
+.rows div:last-child{border:0}
+.rows span:first-child{color:var(--muted)}
+.check{list-style:none;display:grid;gap:14px;margin-top:24px}
+.check li{display:flex;gap:14px}
+.check li b{font-family:Archivo;color:var(--leaf-d);min-width:28px}
+
+/* cases */
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.case{border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.case img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.case .bd{padding:22px}
+.case .tag{font:700 11.5px/1 Archivo;letter-spacing:.12em;text-transform:uppercase;color:var(--leaf-d)}
+.case h3{font-size:20px;margin:10px 0 12px}
+.case dl{display:grid;gap:8px;font-size:14.5px}
+.case dt{font-weight:600;display:inline}
+.case dd{display:inline;color:var(--muted)}
+
+/* snow */
+.snow{background:var(--sand)}
+.snow .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.snow img{border-radius:14px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.snow h2{font-size:clamp(32px,3.4vw,46px);margin:14px 0 16px}
+.snow p{color:var(--muted);font-size:18px}
+
+/* area served */
+.zone{display:grid;grid-template-columns:1fr 1.2fr;gap:56px}
+.towns{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.towns span{border:1px solid var(--line);border-radius:6px;padding:8px 12px;font-size:14.5px}
+.docs{display:grid;gap:12px}
+.doc{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:10px;padding:18px 20px;font-weight:500}
+.doc span{font-size:13px;color:var(--muted);font-weight:400}
+
+/* final cta */
+.final{background:var(--leaf);color:var(--ink);padding:80px 0}
+.final .wrap{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+.final h2{font-size:clamp(32px,3.6vw,48px);max-width:18ch}
+.final .btn{background:var(--ink);color:#fff}
+.final .tel{font:700 22px Archivo;margin-left:20px}
+
+footer{background:var(--ink);color:rgba(255,255,255,.7);padding:46px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer img{height:28px;margin-bottom:12px}
+
+.mbar{display:none}
+@media (max-width:980px){
+  .menu,.topbar{display:none}
+  .hero .wrap,.head,.compare,.report,.snow .wrap,.zone{grid-template-columns:1fr}
+  .hero{min-height:auto;padding-top:120px}
+  .strip .wrap{grid-template-columns:1fr 1fr}
+  .strip div.s{padding:22px 0;border:0}
+  .sectors,.cases{grid-template-columns:1fr}
+  .fleet-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .fleet-grid figure{height:200px}
+  .fleet-grid figure:first-child{grid-row:auto;grid-column:span 2}
+  .inv{grid-template-columns:repeat(3,1fr)}
+  section{padding:72px 0}
+  .mbar{display:grid;grid-template-columns:1fr 1fr;position:fixed;bottom:0;left:0;right:0;z-index:30}
+  .mbar a{padding:16px;text-align:center;font-weight:600}
+  .mbar a:first-child{background:var(--ink);color:#fff}
+  .mbar a:last-child{background:var(--leaf)}
+}
+</style>
+</head>
+<body>
+<div class="draft">Bozza B · “Capacità operativa” — numeri e casi da validare con Greentek prima della pubblicazione</div>
+
+<header>
+  <div class="topbar"><div class="wrap"><span>Impresa forestale iscritta all’Albo Regione Lombardia n. 490</span><span>Richieste aziende: <b>0331 600434</b> · servizi@greentek.it · <a href="#">Area clienti</a></span></div></div>
+  <div class="wrap nav">
+    <img src="../img/Logo-Greentek-ok-white.png" alt="Greentek">
+    <nav class="menu"><a href="#settori">Settori</a><a href="#mezzi">Mezzi e squadre</a><a href="#report">Report online</a><a href="#casi">Casi</a><a href="#">Enti pubblici</a><a href="#">Ville</a></nav>
+    <a class="btn btn-leaf" href="#sopralluogo">Sopralluogo gratuito</a>
+  </div>
+</header>
+
+<section class="hero">
+  <img src="../img/p_20160421_154008-scaled.jpg" alt="Trattore rasaerba Greentek su grande superficie">
+  <div class="wrap">
+    <div>
+      <div class="kicker">Gestione del verde per aziende e grandi superfici</div>
+      <h1>Il verde delle grandi aree.<br><em>Gestito con mezzi e squadre nostre.</em></h1>
+      <p>Piazzali, parchi aziendali, ospedali, centri commerciali, condomini strutturati. Un contratto annuale, un referente, il report online di ogni intervento. Verde e neve con un solo fornitore.</p>
+    </div>
+    <form class="quick" id="sopralluogo" onsubmit="return false">
+      <h3>Richiedi un sopralluogo gratuito</h3>
+      <p>Ti ricontattiamo entro un giorno lavorativo.</p>
+      <select><option>Che area dobbiamo gestire?</option><option>Sede aziendale / industriale</option><option>Struttura sanitaria o RSA</option><option>Centro commerciale / retail</option><option>Condominio o residence</option><option>Hotel / struttura ricettiva</option><option>Ente pubblico</option></select>
+      <div class="row"><input placeholder="m² stimati"><input placeholder="Comune"></div>
+      <div class="row"><input placeholder="Nome e azienda"><input placeholder="Telefono"></div>
+      <button class="btn btn-leaf">Prenota il sopralluogo →</button>
+      <small>Privato con villa? <a href="#" style="text-decoration:underline">Vai alla sezione progetti</a></small>
+    </form>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="wrap">
+    <div class="s"><b>70<small>+</small></b><span>contratti annuali attivi</span></div>
+    <div class="s"><b>6</b><span>ospedali seguiti per verde e neve</span></div>
+    <div class="s"><b>5</b><span>centri commerciali seguiti</span></div>
+    <div class="s"><b>18<small>+</small></b><span>comuni in 3 province</span></div>
+    <div class="s"><b>1<small>g</small></b><span>lavorativo per segnalarti ogni criticità*</span></div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="head">
+      <div><div class="kicker">Il problema</div><h2>Cinque ditte da coordinare. Oppure una.</h2></div>
+      <p>Chi gestisce una sede o un patrimonio immobiliare non ha tempo di inseguire giardiniere, idraulico, ditta di movimento terra e spazzaneve. Noi facciamo tutto in casa, e ne rispondiamo.</p>
+    </div>
+    <div class="compare">
+      <div class="bad">
+        <h3>Con più fornitori</h3>
+        <ul><li>Date imprecise e passaggi saltati</li><li>Nessuno risponde del risultato complessivo</li><li>Preventivi che cambiano in corso d’opera</li><li>Nessuna traccia di cosa è stato fatto</li><li>Neve e verde gestiti da ditte diverse</li></ul>
+      </div>
+      <div class="good">
+        <h3>Con Greentek</h3>
+        <ul><li>Calendario condiviso prima dell’avvio</li><li>Un referente nominato, una sola responsabilità</li><li>Varianti solo con approvazione scritta</li><li>Report online di ogni intervento</li><li>Verde e neve nello stesso contratto</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="settori" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="kicker">Settori</div><h2>Parliamo la lingua di chi gestisce strutture.</h2></div>
+      <p>Ogni settore ha vincoli diversi: turni, sicurezza, decoro, accessi. Li conosciamo e li mettiamo nel piano di lavoro.</p>
+    </div>
+    <div class="sectors">
+      <a class="sector" href="#"><div class="ico">IN</div><h3>Industria e logistica</h3><p>Piazzali, aree verdi perimetrali, scarpate. Interventi coordinati con turni e sicurezza di stabilimento.</p><span class="lnk">Scopri →</span></a>
+      <a class="sector" href="#"><div class="ico">SA</div><h3>Sanità e RSA</h3><p>Verde e neve senza interrompere l’accesso di pazienti e mezzi di soccorso.</p><span class="lnk">Scopri →</span></a>
+      <a class="sector" href="#"><div class="ico">RE</div><h3>Retail e centri commerciali</h3><p>Decoro di parcheggi e aiuole tutto l’anno, interventi fuori orario.</p><span class="lnk">Scopri →</span></a>
+      <a class="sector" href="#"><div class="ico">CO</div><h3>Condomini e residence</h3><p>Contratti chiari per amministratori, rendiconto pronto per l’assemblea.</p><span class="lnk">Scopri →</span></a>
+      <a class="sector" href="#"><div class="ico">HO</div><h3>Hotel e hospitality</h3><p>Giardini sempre in ordine per l’ospite, senza disturbo.</p><span class="lnk">Scopri →</span></a>
+      <a class="sector" href="#"><div class="ico">PA</div><h3>Comuni ed enti</h3><p>Verde pubblico, opere forestali e ambientali. Documenti di qualificazione scaricabili.</p><span class="lnk">Area enti →</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="fleet" id="mezzi">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="kicker">Mezzi e squadre</div><h2>Tutto di proprietà. Per questo rispondiamo in fretta.</h2></div>
+      <p>Sede operativa a Gorla Minore con deposito coperto e officina interna. Non noleggiamo e non subappaltiamo il cuore del lavoro: i tempi li decidiamo noi.</p>
+    </div>
+    <div class="fleet-grid">
+      <figure><img src="../img/p_20151219_104250-scaled.jpg" alt=""><figcaption>Trattore forestale con gru</figcaption></figure>
+      <figure><img src="../img/p_Filare-alberato-Solbiate-Olona-ambiente-1.jpg" alt=""><figcaption>Movimento terra</figcaption></figure>
+      <figure><img src="../img/p_IMG_4306.jpg" alt=""><figcaption>Squadra in cantiere</figcaption></figure>
+      <figure><img src="../img/p_abbattimento-mike-cedro.jpg" alt=""><figcaption>Abbattimenti controllati</figcaption></figure>
+      <figure><img src="../img/p_IMG_5844-scaled.jpg" alt=""><figcaption>Opere su aree pubbliche</figcaption></figure>
+    </div>
+    <div class="inv">
+      <div><b>9</b><span>macchine movimento terra</span></div>
+      <div><b>18</b><span>tagliaerba con raccolta</span></div>
+      <div><b>3</b><span>trattori forestali</span></div>
+      <div><b>3</b><span>camion ribaltabili</span></div>
+      <div><b>2</b><span>rimorchi con gru</span></div>
+      <div><b>1</b><span>botte per idrosemina</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="report">
+  <div class="wrap report">
+    <div>
+      <div class="kicker">Report online</div>
+      <h2 style="font-size:clamp(32px,3.6vw,48px);margin:14px 0 16px">Sai cosa abbiamo fatto. Senza chiederlo.</h2>
+      <p style="color:var(--muted);font-size:18px">Ogni intervento finisce in un’area riservata: data, squadra, foto, prossimo passaggio. Utile al facility manager, all’amministratore, a chi deve rendicontare.</p>
+      <ul class="check">
+        <li><b>01</b>Storico degli interventi per ogni sede</li>
+        <li><b>02</b>Calendario dei passaggi programmati</li>
+        <li><b>03</b>Segnalazione criticità entro un giorno lavorativo</li>
+        <li><b>04</b>Report periodico per contratto</li>
+      </ul>
+    </div>
+    <div class="app">
+      <div class="app-h"><b>Sede [Cliente] · Novembre</b><span class="pill p-ok">Contratto attivo</span></div>
+      <div class="kpis"><div><b>14</b><span>interventi nel mese</span></div><div><b>100%</b><span>nei tempi previsti</span></div><div><b>1</b><span>criticità aperta</span></div></div>
+      <div class="rows">
+        <div><span>18/11</span><span>Raccolta foglie piazzale nord</span><span class="pill p-ok">Eseguito</span></div>
+        <div><span>14/11</span><span>Potatura alberature ingresso</span><span class="pill p-ok">Eseguito</span></div>
+        <div><span>12/11</span><span>Pianta danneggiata da vento, sostituzione</span><span class="pill p-al">In carico</span></div>
+        <div><span>01/12</span><span>Avvio servizio neve</span><span class="pill p-pl">Programmato</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="casi" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="kicker">Casi</div><h2>Il problema era questo. Ecco come l’abbiamo risolto.</h2></div>
+      <p>Ogni caso con superficie, tempi e cosa abbiamo fatto. Le citazioni sono dei clienti, con nome e ruolo.</p>
+    </div>
+    <div class="cases">
+      <div class="case"><img src="../img/p_pensile.jpg" alt=""><div class="bd"><div class="tag">Corporate · Lechler S.p.A.</div><h3>Giardino pensile aziendale</h3><dl><div><dt>Problema: </dt><dd>[da raccogliere]</dd></div><div><dt>Intervento: </dt><dd>progetto, realizzazione e manutenzione</dd></div><div><dt>Numeri: </dt><dd>oltre 2.000 m²</dd></div></dl></div></div>
+      <div class="case"><img src="../img/p_cura-del-tuo-prato.jpg" alt=""><div class="bd"><div class="tag">Grandi superfici</div><h3>Parco da 8.500 m²</h3><dl><div><dt>Problema: </dt><dd>[da raccogliere]</dd></div><div><dt>Intervento: </dt><dd>realizzazione e gestione annuale</dd></div><div><dt>Numeri: </dt><dd>8.500 m² · [frequenza passaggi]</dd></div></dl></div></div>
+      <div class="case"><img src="../img/p_opere-pubbliche-gorla-minore.jpg" alt=""><div class="bd"><div class="tag">Ente pubblico · Gorla Minore</div><h3>Opere a verde pubblico</h3><dl><div><dt>Problema: </dt><dd>[da raccogliere]</dd></div><div><dt>Intervento: </dt><dd>[descrizione]</dd></div><div><dt>Numeri: </dt><dd>[m², tempi]</dd></div></dl></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="snow">
+  <div class="wrap">
+    <div>
+      <div class="kicker">Verde + neve</div>
+      <h2>Un contratto, dodici mesi.</h2>
+      <p>D’estate il verde, d’inverno lo sgombero di piazzali, parcheggi e viali. Stessa squadra, stesso referente, nessun buco di servizio tra le stagioni.</p>
+      <div style="margin-top:26px"><a class="btn btn-leaf" href="#sopralluogo">Chiedi un’offerta verde + neve</a></div>
+    </div>
+    <img src="../img/p_Progetto-senza-titolo-8.jpg" alt="">
+  </div>
+</section>
+
+<section>
+  <div class="wrap zone">
+    <div>
+      <div class="kicker">Dove lavoriamo</div>
+      <h2 style="font-size:clamp(30px,3.2vw,42px);margin:14px 0">Province di Varese, Milano e Como.</h2>
+      <p style="color:var(--muted)">Sede a Gorla Minore (VA): raggiungiamo i cantieri dell’Alto Milanese e del Varesotto in tempi brevi.</p>
+      <div class="towns"><span>Busto Arsizio</span><span>Legnano</span><span>Gallarate</span><span>Saronno</span><span>Varese</span><span>Olgiate Olona</span><span>Gorla Minore</span><span>Tradate</span><span>Milano nord</span></div>
+    </div>
+    <div>
+      <div class="kicker">Per uffici acquisti ed enti</div>
+      <h2 style="font-size:clamp(26px,2.6vw,32px);margin:14px 0 20px">Documenti pronti da scaricare</h2>
+      <div class="docs">
+        <a class="doc" href="#">Profilo aziendale <span>PDF</span></a>
+        <a class="doc" href="#">Scheda qualificazione fornitore <span>visura, polizze, sicurezza</span></a>
+        <a class="doc" href="#">Iscrizione Albo imprese forestali n. 490 <span>PDF</span></a>
+        <a class="doc" href="#">Esempio di piano annuale di manutenzione <span>PDF</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="final">
+  <div class="wrap">
+    <h2>Mostraci l’area. Ti diciamo come la gestiremmo.</h2>
+    <div><a class="btn" href="#sopralluogo">Sopralluogo gratuito</a><a class="tel" href="tel:+390331600434">0331 600434</a></div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div><img src="../img/Logo-Greentek-ok-white.png" alt="Greentek"><div>Greentek Srl · P.IVA 03715330126 · Via Aldo Moro 15, 21055 Gorla Minore (VA)</div><div>Impresa forestale Albo Regione Lombardia n. 490 · Legna da ardere: <a href="https://legnaboscoverde.it" style="text-decoration:underline">Bosco Verde</a></div></div>
+    <div style="font-size:12.5px;max-width:40ch">* Standard interno proposto nella Carta degli Impegni, da confermare con la struttura operativa prima della pubblicazione.</div>
+  </div>
+</footer>
+
+<div class="mbar"><a href="tel:+390331600434">Chiama</a><a href="#sopralluogo">Sopralluogo</a></div>
+</body>
+</html>

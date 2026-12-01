@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greentek – Proposta A · Responsabilità</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#1F3A2E; --green-2:#2E5442; --leaf:#5E8B4A;
+  --stone:#F4F2ED; --stone-2:#E9E5DC; --line:#D9D4C8;
+  --ink:#1B211D; --muted:#5C655F; --brass:#A8875A; --white:#fff;
+  --r:14px; --max:1200px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:400 17px/1.6 Inter,system-ui,sans-serif;color:var(--ink);background:var(--white);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{font-family:"Inter Tight",Inter,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.1}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+.eyebrow{font:600 12.5px/1 Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--leaf)}
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 15.5px/1 Inter;padding:16px 24px;border-radius:999px;transition:background .2s,color .2s,border-color .2s}
+.btn-primary{background:var(--green);color:#fff}
+.btn-primary:hover{background:var(--green-2)}
+.btn-ghost{border:1.5px solid var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--green)}
+.draft{background:#FFF7E0;color:#6B5310;font-size:13px;text-align:center;padding:7px 12px;border-bottom:1px solid #F0E2B6}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--stone-2)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo img{height:34px;filter:brightness(0) saturate(100%) invert(18%) sepia(17%) saturate(1100%) hue-rotate(102deg) brightness(92%)}
+.menu{display:flex;gap:30px;font-size:15px;font-weight:500;color:var(--muted)}
+.menu a:hover{color:var(--ink)}
+.nav-cta{display:flex;align-items:center;gap:18px}
+.nav-cta .tel{font-size:14.5px;font-weight:600;color:var(--green)}
+.nav-cta .btn{padding:12px 20px;font-size:14.5px}
+
+/* hero */
+.hero{padding:72px 0 56px;background:linear-gradient(180deg,var(--white) 0%,var(--stone) 100%)}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(42px,5.2vw,68px);color:var(--green);margin:18px 0 22px}
+.hero p.lead{font-size:19.5px;color:var(--muted);max-width:33ch}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.hero-img{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/4.4}
+.hero-img img{width:100%;height:100%;object-fit:cover}
+.hero-tag{position:absolute;left:18px;bottom:18px;right:18px;background:rgba(255,255,255,.95);border-radius:12px;padding:14px 16px;display:flex;gap:14px;align-items:center;font-size:14px}
+.hero-tag b{font-family:"Inter Tight";font-size:22px;color:var(--green)}
+.proof{display:flex;gap:34px;flex-wrap:wrap;margin-top:52px;padding-top:26px;border-top:1px solid var(--line);font-size:14.5px;color:var(--muted)}
+.proof span{display:flex;align-items:center;gap:9px}
+.proof span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--leaf)}
+
+section{padding:96px 0}
+.sec-head{max-width:720px;margin-bottom:48px}
+.sec-head h2{font-size:clamp(32px,3.6vw,46px);margin:14px 0 14px;color:var(--ink)}
+.sec-head p{color:var(--muted);font-size:18px}
+
+/* doors */
+.doors{display:grid;grid-template-columns:1.45fr 1fr 1fr;gap:20px}
+.door{position:relative;border-radius:var(--r);overflow:hidden;min-height:420px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:30px}
+.door img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.door:hover img{transform:scale(1.03)}
+.door::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,30,22,.05) 0%,rgba(15,30,22,.6) 45%,rgba(15,30,22,.94) 100%)}
+.door{min-height:460px;text-shadow:0 1px 12px rgba(0,0,0,.25)}
+.door>*{position:relative;z-index:1}
+.door .tag{font:600 12px/1 Inter;letter-spacing:.12em;text-transform:uppercase;opacity:.85;margin-bottom:12px}
+.door h3{font-size:28px;margin-bottom:10px}
+.door p{font-size:15.5px;opacity:.9;max-width:38ch}
+.door .go{margin-top:18px;font-weight:600;font-size:15px;display:inline-flex;gap:8px}
+.door.main h3{font-size:34px}
+
+/* areas */
+.areas{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff}
+.area{padding:30px 26px;border-right:1px solid var(--line)}
+.area:last-child{border-right:0}
+.area .n{font:600 13px/1 Inter;color:var(--brass);letter-spacing:.08em}
+.area h3{font-size:22px;margin:14px 0 10px}
+.area p{font-size:15.5px;color:var(--muted)}
+.extra{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:14.5px;color:var(--muted)}
+.chip{border:1px solid var(--line);border-radius:999px;padding:7px 14px;background:#fff;color:var(--ink)}
+
+/* numbers */
+.numbers{background:var(--green);color:#fff;padding:80px 0}
+.num-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.num b{display:block;font:600 54px/1 "Inter Tight";letter-spacing:-.03em}
+.num span{display:block;margin-top:12px;font-size:15.5px;opacity:.8;max-width:22ch}
+.numbers .note{margin-top:38px;font-size:13px;opacity:.6}
+
+/* method */
+.method{background:var(--stone)}
+.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;counter-reset:s}
+.step{background:#fff;border-radius:var(--r);padding:24px 20px;border:1px solid var(--stone-2)}
+.step .k{font:600 13px/1 Inter;color:var(--leaf)}
+.step h4{font-size:19px;margin:12px 0 8px}
+.step p{font-size:14.5px;color:var(--muted)}
+.step .ev{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:13px;color:var(--green);font-weight:500}
+
+/* charter */
+.charter{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:start}
+.charter-list{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line)}
+.ci{padding:22px 18px 22px 0;border-bottom:1px solid var(--line)}
+.ci .n{font:600 13px/1 Inter;color:var(--brass)}
+.ci h4{font-size:18px;margin:8px 0 4px}
+.ci p{font-size:14.5px;color:var(--muted)}
+
+/* projects */
+.projects{display:grid;grid-template-columns:1.3fr 1fr;gap:20px}
+.proj{border-radius:var(--r);overflow:hidden;background:var(--stone);display:flex;flex-direction:column}
+.proj .ph{aspect-ratio:16/10;overflow:hidden}
+.proj .ph img{width:100%;height:100%;object-fit:cover}
+.proj .bd{padding:26px}
+.proj .meta{display:flex;gap:16px;font-size:13.5px;color:var(--muted);margin-bottom:10px}
+.proj h3{font-size:24px;margin-bottom:8px}
+.proj p{font-size:15.5px;color:var(--muted)}
+.proj-side{display:grid;gap:20px}
+.proj-side .proj .ph{aspect-ratio:16/8}
+.stats{display:flex;gap:26px;margin-top:16px}
+.stats b{font:600 22px/1 "Inter Tight";color:var(--green)}
+.stats span{display:block;font-size:12.5px;color:var(--muted);margin-top:4px}
+
+/* report */
+.report{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.dash{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 60px -30px rgba(31,58,46,.35);overflow:hidden}
+.dash-top{display:flex;gap:6px;padding:12px 14px;border-bottom:1px solid var(--stone-2);background:var(--stone)}
+.dash-top i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.dash-bd{padding:20px}
+.dash-row{display:grid;grid-template-columns:90px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--stone-2);font-size:14px}
+.dash-row:last-child{border:0}
+.ok{font-size:12px;font-weight:600;color:var(--leaf);background:#EAF2E4;padding:4px 10px;border-radius:999px}
+.pl{font-size:12px;font-weight:600;color:var(--brass);background:#F5EEE3;padding:4px 10px;border-radius:999px}
+ul.ticks{list-style:none;margin-top:22px;display:grid;gap:12px}
+ul.ticks li{padding-left:28px;position:relative;color:var(--muted)}
+ul.ticks li::before{content:"";position:absolute;left:0;top:7px;width:14px;height:8px;border-left:2px solid var(--leaf);border-bottom:2px solid var(--leaf);transform:rotate(-45deg)}
+
+/* clients */
+.clients{padding:64px 0;border-top:1px solid var(--stone-2);border-bottom:1px solid var(--stone-2)}
+.logos{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:26px}
+.logos div{height:64px;border:1px dashed var(--line);border-radius:10px;display:grid;place-items:center;font-size:12px;color:#9AA19C}
+.quote{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.quote div{background:var(--stone);border-radius:var(--r);padding:26px;color:#8A918C;font-size:15px;border:1px dashed var(--line)}
+
+/* contact */
+.contact{background:var(--stone)}
+.contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:56px}
+.form{background:#fff;border-radius:18px;padding:32px;border:1px solid var(--stone-2)}
+.seg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:18px}
+.seg label{border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14.5px;font-weight:500;cursor:pointer}
+.seg input{display:none}
+.seg input:checked+span{color:var(--green)}
+.seg label:has(input:checked){border-color:var(--green);background:#F1F6EE}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fields input,.fields select,.fields textarea{width:100%;font:inherit;font-size:15px;padding:13px 14px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.fields .full{grid-column:1/-1}
+.form .btn{margin-top:16px;width:100%;justify-content:center}
+.form small{display:block;margin-top:12px;color:var(--muted);font-size:13px;text-align:center}
+.direct{display:grid;gap:18px;margin-top:30px}
+.direct div{display:flex;gap:14px;align-items:baseline}
+.direct b{min-width:120px;font-size:14px;color:var(--muted);font-weight:500}
+
+footer{background:#14241C;color:#C9D2CC;padding:60px 0 30px;font-size:14.5px}
+.f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
+footer h5{font:600 13px/1 Inter;letter-spacing:.1em;text-transform:uppercase;color:#fff;margin-bottom:14px}
+footer a{display:block;margin:7px 0;opacity:.85}
+footer .legal{margin-top:44px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12);font-size:13px;opacity:.7;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+footer img{height:30px;margin-bottom:16px}
+
+@media (max-width:980px){
+  .menu{display:none}
+  .hero-grid,.charter,.report,.contact-grid,.projects{grid-template-columns:1fr}
+  .doors{grid-template-columns:1fr}
+  .areas{grid-template-columns:1fr 1fr}
+  .area:nth-child(2){border-right:0}
+  .area{border-bottom:1px solid var(--line)}
+  .num-grid{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .logos{grid-template-columns:repeat(3,1fr)}
+  .f-grid{grid-template-columns:1fr 1fr}
+  .nav-cta .tel{display:none}
+  section{padding:72px 0}
+}
+@media (max-width:560px){
+  .charter-list,.fields,.quote{grid-template-columns:1fr}
+  .areas{grid-template-columns:1fr}
+  .area{border-right:0}
+}
+</style>
+</head>
+<body>
+<div class="draft">Bozza A · “Responsabilità” — numeri e testimonianze da validare con Greentek prima della pubblicazione</div>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="logo"><img src="../img/Logo-Greentek-ok-white.png" alt="Greentek"></a>
+    <nav class="menu">
+      <a href="#ingressi">Aziende</a>
+      <a href="#ingressi">Enti pubblici</a>
+      <a href="#ingressi">Ville e progetti</a>
+      <a href="#metodo">Metodo</a>
+      <a href="#progetti">Progetti</a>
+      <a href="#">Chi siamo</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="tel" href="tel:+390331600434">0331 600434</a>
+      <a class="btn btn-primary" href="#contatti">Richiedi un sopralluogo</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">Gestione integrata del verde · Varese · Milano · Como</div>
+        <h1>Ogni fase.<br>Una sola responsabilità.</h1>
+        <p class="lead">Progettiamo, realizziamo e gestiamo il verde di aziende, enti e grandi proprietà con squadre e mezzi nostri. Un referente, un calendario condiviso, il report di ogni intervento.</p>
+        <div class="ctas">
+          <a class="btn btn-primary" href="#contatti">Richiedi un sopralluogo →</a>
+          <a class="btn btn-ghost" href="#">Scarica il profilo aziendale</a>
+        </div>
+      </div>
+      <div class="hero-img">
+        <img src="../img/p_IMG_2102.jpg" alt="Area verde aziendale curata da Greentek">
+        <div class="hero-tag"><b>70+</b> contratti annuali di gestione del verde attivi, tra aziende, ospedali, centri commerciali e condomini.</div>
+      </div>
+    </div>
+    <div class="proof">
+      <span>Impresa forestale iscritta all’Albo Regione Lombardia n. 490</span>
+      <span>Mezzi, officina e squadre di proprietà</span>
+      <span>Report online di ogni intervento</span>
+      <span>Dal 2009 nel verde</span>
+    </div>
+  </div>
+</section>
+
+<section id="ingressi">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Per chi lavoriamo</div>
+      <h2>Tre tipi di committente, un solo modo di lavorare.</h2>
+      <p>Scegli il tuo percorso: troverai servizi, esempi e il contatto giusto per il tuo tipo di richiesta.</p>
+    </div>
+    <div class="doors">
+      <a class="door main" href="#">
+        <img src="../img/p_area-verde.jpg" alt="">
+        <div class="tag">Priorità · Aziende e grandi superfici</div>
+        <h3>Aziende, condomini strutturati e strutture sanitarie</h3>
+        <p>Manutenzione programmata con contratto annuale, verde e neve, un referente unico e il report di ogni passaggio.</p>
+        <span class="go">Scopri la gestione per aziende →</span>
+      </a>
+      <a class="door" href="#">
+        <img src="../img/p_parchi-pubblici.jpg" alt="">
+        <div class="tag">Enti pubblici</div>
+        <h3>Comuni ed enti</h3>
+        <p>Verde pubblico, opere ambientali e forestali. Qualifiche e documenti scaricabili.</p>
+        <span class="go">Area enti →</span>
+      </a>
+      <a class="door" href="#">
+        <img src="../img/p_copertine-progetti-greentek_giardini-privati.jpg" alt="">
+        <div class="tag">Ville e progetti su misura</div>
+        <h3>Giardini da vivere</h3>
+        <p>Pochi progetti scelti, dall’idea al giardino finito, e la cura negli anni.</p>
+        <span class="go">Vedi i progetti →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Cosa gestiamo</div>
+      <h2>Dal progetto alla cura nel tempo, senza passaggi di mano.</h2>
+      <p>Invece di cinque ditte da coordinare, un’unica organizzazione che governa tutte le fasi del verde.</p>
+    </div>
+    <div class="areas">
+      <div class="area"><div class="n">01 · PROGETTAZIONE</div><h3>Progettiamo</h3><p>Sopralluogo, rilievo, progetto CAD, scelta delle piante e del budget.</p></div>
+      <div class="area"><div class="n">02 · REALIZZAZIONE</div><h3>Realizziamo</h3><p>Movimento terra, scavi, irrigazione, piantumazione e opere a verde con i nostri mezzi.</p></div>
+      <div class="area"><div class="n">03 · GESTIONE</div><h3>Gestiamo</h3><p>Manutenzione ordinaria e straordinaria programmata, con calendario condiviso.</p></div>
+      <div class="area"><div class="n">04 · CURA E CONTROLLO</div><h3>Controlliamo</h3><p>Alberature, potature, abbattimenti controllati, monitoraggio e report.</p></div>
+    </div>
+    <div class="extra">Opere complementari:
+      <span class="chip">Impianti di irrigazione</span><span class="chip">Sottoservizi elettrici</span><span class="chip">Pavimentazioni esterne Pavitec</span><span class="chip">Opere forestali e selvicolturali</span><span class="chip">Idrosemina e ingegneria naturalistica</span><span class="chip">Servizio neve</span>
+    </div>
+  </div>
+</section>
+
+<div class="numbers">
+  <div class="wrap">
+    <div class="num-grid">
+      <div class="num"><b>70+</b><span>contratti annuali di gestione del verde</span></div>
+      <div class="num"><b>6 + 5</b><span>ospedali e centri commerciali seguiti per verde e neve</span></div>
+      <div class="num"><b>9</b><span>macchine movimento terra di proprietà, più trattori forestali e rasaerba</span></div>
+      <div class="num"><b>n. 490</b><span>iscrizione all’Albo imprese forestali di Regione Lombardia</span></div>
+    </div>
+    <div class="note">Dati aggiornati al [mese/anno] · fonte: Greentek Srl</div>
+  </div>
+</div>
+
+<section class="method" id="metodo">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Il metodo Greentek</div>
+      <h2>Sei fasi. Ognuna lascia una prova scritta.</h2>
+      <p>Sai sempre cosa succede, quando, e chi ne risponde.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="k">01</div><h4>Analisi</h4><p>Sopralluogo gratuito, esigenze e criticità.</p><div class="ev">Scheda iniziale</div></div>
+      <div class="step"><div class="k">02</div><h4>Progetto</h4><p>Soluzioni tecniche, estetiche e vegetali.</p><div class="ev">Progetto e specifiche</div></div>
+      <div class="step"><div class="k">03</div><h4>Pianificazione</h4><p>Risorse, tempi, budget e referente.</p><div class="ev">Cronoprogramma</div></div>
+      <div class="step"><div class="k">04</div><h4>Esecuzione</h4><p>Lavori con squadre e mezzi nostri.</p><div class="ev">Registro attività</div></div>
+      <div class="step"><div class="k">05</div><h4>Verifica</h4><p>Conformità e correzioni.</p><div class="ev">Checklist e verbale</div></div>
+      <div class="step"><div class="k">06</div><h4>Gestione</h4><p>Conservazione e valorizzazione nel tempo.</p><div class="ev">Piano e report periodico</div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap charter">
+    <div class="sec-head" style="margin:0">
+      <div class="eyebrow">Carta degli impegni</div>
+      <h2>La qualità non si dichiara. Si verifica.</h2>
+      <p>Otto impegni scritti che alleghiamo a ogni offerta. Non promettiamo di essere i più economici: promettiamo di rispondere di quello che facciamo.</p>
+      <div style="margin-top:28px"><a class="btn btn-ghost" href="#">Leggi la Carta completa</a></div>
+    </div>
+    <div class="charter-list">
+      <div class="ci"><div class="n">01</div><h4>Un referente unico</h4><p>Nominato all’apertura della commessa.</p></div>
+      <div class="ci"><div class="n">02</div><h4>Programmazione condivisa</h4><p>Calendario prima dell’avvio.</p></div>
+      <div class="ci"><div class="n">03</div><h4>Comunicazione preventiva</h4><p>Ti informiamo prima che tu debba chiedere.</p></div>
+      <div class="ci"><div class="n">04</div><h4>Nessuna sorpresa sul prezzo</h4><p>Varianti solo con tua approvazione scritta.</p></div>
+      <div class="ci"><div class="n">05</div><h4>Controllo diretto</h4><p>Checklist tecnica su ogni lavorazione.</p></div>
+      <div class="ci"><div class="n">06</div><h4>Responsabilità sul risultato</h4><p>Le non conformità le prendiamo in carico noi.</p></div>
+      <div class="ci"><div class="n">07</div><h4>Garanzie chiare</h4><p>Scheda garanzie allegata all’offerta.</p></div>
+      <div class="ci"><div class="n">08</div><h4>Rendicontazione</h4><p>Report periodico nei contratti continuativi.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="progetti" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Progetti selezionati</div>
+      <h2>Lavori veri, con numeri veri.</h2>
+    </div>
+    <div class="projects">
+      <a class="proj" href="#">
+        <div class="ph"><img src="../img/p_IMG_8354.jpg" alt=""></div>
+        <div class="bd">
+          <div class="meta"><span>Corporate</span><span>Provincia di Varese</span></div>
+          <h3>Giardino pensile aziendale per Lechler S.p.A.</h3>
+          <p>Progettazione, realizzazione e manutenzione di un giardino pensile su oltre 2.000 m², in continuità con l’attività dell’azienda.</p>
+          <div class="stats"><div><b>2.000+ m²</b><span>superficie</span></div><div><b>[gg]</b><span>durata cantiere</span></div><div><b>[anni]</b><span>gestione</span></div></div>
+        </div>
+      </a>
+      <div class="proj-side">
+        <a class="proj" href="#">
+          <div class="ph"><img src="../img/p_opere-verde.jpg" alt=""></div>
+          <div class="bd"><div class="meta"><span>Grandi superfici</span></div><h3>Parco da 8.500 m²</h3><p>Realizzazione e gestione programmata.</p></div>
+        </a>
+        <a class="proj" href="#">
+          <div class="ph"><img src="../img/p_Filare-alberato-Solbiate-Olona-ambiente-1.jpg" alt=""></div>
+          <div class="bd"><div class="meta"><span>Ente pubblico</span><span>Solbiate Olona</span></div><h3>Filare alberato e opere ambientali</h3><p>Movimento terra e piantumazione con mezzi propri.</p></div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="method">
+  <div class="wrap report">
+    <div>
+      <div class="eyebrow">Area clienti</div>
+      <h2 style="font-size:clamp(30px,3.4vw,42px);margin:14px 0">Non solo eseguiamo gli interventi. Li rendiamo verificabili.</h2>
+      <p style="color:var(--muted);font-size:18px">Ogni cliente con contratto ha un’area riservata con lo storico degli interventi, il calendario dei prossimi e le eventuali criticità.</p>
+      <ul class="ticks">
+        <li>Report di ogni intervento, con foto e data</li>
+        <li>Calendario condiviso dei passaggi programmati</li>
+        <li>Richiesta di interventi straordinari in un clic</li>
+      </ul>
+    </div>
+    <div class="dash">
+      <div class="dash-top"><i></i><i></i><i></i></div>
+      <div class="dash-bd">
+        <div style="font-weight:600;margin-bottom:6px">Sede di [cliente] · Interventi</div>
+        <div class="dash-row"><span style="color:var(--muted)">12 nov</span><span>Raccolta foglie e pulizia piazzali</span><span class="ok">Eseguito</span></div>
+        <div class="dash-row"><span style="color:var(--muted)">05 nov</span><span>Potatura siepi perimetrali</span><span class="ok">Eseguito</span></div>
+        <div class="dash-row"><span style="color:var(--muted)">28 ott</span><span>Chiusura impianto irriguo</span><span class="ok">Eseguito</span></div>
+        <div class="dash-row"><span style="color:var(--muted)">01 dic</span><span>Attivazione servizio neve</span><span class="pl">Programmato</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="clients">
+  <div class="wrap">
+    <div class="eyebrow">Ci affidano il loro verde</div>
+    <div class="logos"><div>logo cliente*</div><div>logo cliente*</div><div>logo cliente*</div><div>logo cliente*</div><div>logo cliente*</div><div>logo cliente*</div></div>
+    <div class="quote">
+      <div>[Testimonianza con nome, ruolo e azienda — es. facility manager di un cliente con contratto annuale]</div>
+      <div>[Testimonianza con nome e ruolo — es. responsabile ufficio tecnico di un comune]</div>
+    </div>
+    <p style="font-size:12.5px;color:#9AA19C;margin-top:14px">* Solo loghi con consenso scritto del cliente.</p>
+  </div>
+</div>
+
+<section class="contact" id="contatti">
+  <div class="wrap contact-grid">
+    <div>
+      <div class="eyebrow">Contatti</div>
+      <h2 style="font-size:clamp(32px,3.6vw,46px);margin:14px 0">Parliamo della tua area verde.</h2>
+      <p style="color:var(--muted);font-size:18px">Il primo passo è un sopralluogo gratuito con relazione tecnica. Ti ricontattiamo entro un giorno lavorativo.</p>
+      <div class="direct">
+        <div><b>Telefono</b><a href="tel:+390331600434">+39 0331 600434</a></div>
+        <div><b>Email</b><a href="mailto:servizi@greentek.it">servizi@greentek.it</a></div>
+        <div><b>Sede</b><span>Via Aldo Moro 15, 21055 Gorla Minore (VA)</span></div>
+        <div><b>Enti e gare</b><span>[email dedicata ufficio gare]</span></div>
+      </div>
+      <div style="display:flex;gap:16px;margin-top:30px">
+        <div style="display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--stone-2);border-radius:12px;padding:12px 16px"><div style="width:52px;height:52px;border-radius:50%;background:var(--stone-2);display:grid;place-items:center;font-size:11px;color:#9AA19C">foto</div><div><b style="display:block;font-size:15px">Omar Sassi</b><span style="font-size:13px;color:var(--muted)">Amministratore</span></div></div>
+        <div style="display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--stone-2);border-radius:12px;padding:12px 16px"><div style="width:52px;height:52px;border-radius:50%;background:var(--stone-2);display:grid;place-items:center;font-size:11px;color:#9AA19C">foto</div><div><b style="display:block;font-size:15px">Emiliano [cognome]</b><span style="font-size:13px;color:var(--muted)">[ruolo]</span></div></div>
+      </div>
+    </div>
+    <form class="form" onsubmit="return false">
+      <div style="font-weight:600;margin-bottom:14px">Chi sei?</div>
+      <div class="seg">
+        <label><input type="radio" name="t" checked><span>Azienda o condominio</span></label>
+        <label><input type="radio" name="t"><span>Ente pubblico</span></label>
+        <label><input type="radio" name="t"><span>Privato · villa</span></label>
+        <label><input type="radio" name="t"><span>Studio tecnico</span></label>
+      </div>
+      <div class="fields">
+        <input placeholder="Nome e cognome">
+        <input placeholder="Azienda / ente">
+        <input placeholder="Email">
+        <input placeholder="Telefono">
+        <select><option>Di cosa hai bisogno?</option><option>Manutenzione con contratto annuale</option><option>Nuova realizzazione</option><option>Intervento straordinario</option><option>Servizio neve</option></select>
+        <input placeholder="Superficie stimata (m²)">
+        <textarea class="full" rows="3" placeholder="Comune dell’area e due righe sulla richiesta"></textarea>
+      </div>
+      <button class="btn btn-primary">Richiedi il sopralluogo gratuito</button>
+      <small>Risposta entro un giorno lavorativo · I tuoi dati restano a Greentek</small>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div><img src="../img/Logo-Greentek-ok-white.png" alt="Greentek"><p style="max-width:34ch;opacity:.8">Gestione integrata del verde per aziende, enti e grandi proprietà. Giardini da vivere, dal 2009.</p></div>
+      <div><h5>Committenti</h5><a href="#">Aziende e condomini</a><a href="#">Enti pubblici</a><a href="#">Ville e progetti</a><a href="#">Studi tecnici</a></div>
+      <div><h5>Azienda</h5><a href="#">Chi siamo</a><a href="#">Metodo e Carta impegni</a><a href="#">Mezzi e struttura</a><a href="#">Lavora con noi</a><a href="#">Area clienti</a></div>
+      <div><h5>Gruppo</h5><a href="https://legnaboscoverde.it">Bosco Verde · legna da ardere</a><a href="#">Pavitec · pavimentazioni</a></div>
+    </div>
+    <div class="legal"><span>Greentek Srl · P.IVA 03715330126 · Via Aldo Moro 15, 21055 Gorla Minore (VA) · Impresa forestale Albo Regione Lombardia n. 490</span><span>Privacy · Cookie · Politica qualità</span></div>
+  </div>
+</footer>
+</body>
+</html>

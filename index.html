@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greentek – Nuovo sito · direzione e bozze v3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,200..700&family=Host+Grotesk:wght@300..600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ECEBE6;--paper:#F6F5F1;--ink:#1D201C;--muted:#72766D;--line:rgba(29,32,28,.15);--accent:#7C9A3C}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:400 16.5px/1.6 "Host Grotesk",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px}
+.wide{font-family:Archivo,sans-serif;font-stretch:125%;font-variation-settings:"wdth" 125}
+.mono{font:400 12px "Geist Mono",monospace;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+header{padding:80px 0 56px}
+header h1{font-weight:250;font-size:clamp(38px,5vw,68px);line-height:1.02;margin:18px 0 22px}
+header p{max-width:62ch;color:#3C413A;font-size:18px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font-weight:300;font-size:30px;margin-bottom:18px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+p.muted,li{color:#3C413A}
+ul{margin-left:18px;display:grid;gap:6px}
+.claim{font-weight:250;font-size:clamp(28px,3.2vw,44px);line-height:1.1;margin:6px 0 16px}
+.drafts{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.drafts a{display:block;text-decoration:none;background:var(--paper);border:1px solid var(--line);transition:transform .3s}
+.drafts a:hover{transform:translateY(-3px)}
+.drafts .sw{height:200px;background-size:cover;background-position:center;position:relative}
+.drafts .sw span{position:absolute;left:20px;bottom:16px;color:#fff;font-weight:250;font-size:34px;line-height:1}
+.drafts .bd{padding:22px}
+.drafts h3{font-weight:500;font-size:20px;margin-bottom:6px}
+.drafts p{font-size:15px;color:var(--muted)}
+.refs a{display:grid;grid-template-columns:1fr auto;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.refs a span:last-child{font:400 12px "Geist Mono",monospace;color:var(--muted)}
+.warn{color:#9A5B12;font-weight:500}
+.drafts .prev a{display:inline;border:0;background:none;text-decoration:underline;transition:none}
+.drafts .prev a:hover{transform:none}
+@media(max-width:820px){.cols,.cols3,.drafts{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="mono">Greentek · nuovo sito · v3 · aggiornato al Master Document 2027–2030 · per la call di martedì 1/12</div>
+  <h1 class="wide">il vostro verde è un valore o una preoccupazione?</h1>
+  <p>Terza versione, riallineata al Master Document di Omar. La home parla a chi gestisce sedi aziendali, immobili e condomini (Corporate e Real Estate), parte dal loro problema e porta al Green Assessment. Lo stile resta quello scelto: studio di interior/architettura, verde scuro, sobrio e fotografico.</p>
+</header>
+
+<section><div class="wrap">
+  <div class="mono">01 · La bozza</div>
+  <h2 style="margin-top:12px">Home v3 · verde scuro</h2>
+  <div class="drafts">
+    <a href="home-1-verde.html"><div class="sw" style="background-image:url(img/p_cura-del-tuo-prato.jpg)"><span class="wide">home v3</span></div><div class="bd"><h3>Problem First, per Corporate e Real Estate</h3><p>Hero con la domanda “il vostro verde è un valore o una preoccupazione?” e H1 con la keyword. Poi i tre problemi (affidabilità, controllo, sicurezza), i due pubblici, servizi, Method in sei fasi, confronto tra gestione interna, a chiamata e piano annuale, Carta con la prova di ogni impegno, numeri, progetti e Green Assessment come invito finale.</p></div></a>
+    <div style="background:var(--paper);border:1px solid var(--line);padding:22px">
+      <h3 style="font-weight:500;font-size:20px;margin-bottom:10px">Cosa è cambiato dalla v2</h3>
+      <ul style="font-size:15px">
+        <li>Tolto il claim “Ogni fase. Una sola responsabilità.”</li>
+        <li>Categoria: gestione del patrimonio verde</li>
+        <li>Pubblici in home: aziende e sedi, immobili e condomini; ospedali, retail, logistica e hotel come referenze</li>
+        <li>Territorio: Varese, Como, Milano, Monza Brianza</li>
+        <li>CTA: Green Assessment al posto del sopralluogo gratuito</li>
+        <li>Nuove sezioni: problemi e confronto tra modelli di gestione</li>
+      </ul>
+      <p class="mono prev" style="margin-top:16px">Versioni precedenti: <a href="home-1.html">bozza 1 chiara</a> · <a href="home-2.html">bozza 2 editoriale</a> (v2, non aggiornate)</p>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap cols">
+  <div>
+    <div class="mono">02 · Posizionamento</div>
+    <p class="claim wide">gestione del patrimonio verde.</p>
+    <p class="muted">Categoria scelta tra le tre del Master Document, detta in italiano. La home parla a facility manager, property manager e amministratori. Servizio bandiera: gestione continuativa, sostenuta da progettazione e riqualificazione (realizzazioni da 20–50 mila €). Primo passo: Green Assessment. Obiettivo: essere difficilmente sostituibili.</p>
+  </div>
+  <div>
+    <div class="mono">Perché questa direzione</div>
+    <ul style="margin-top:12px">
+      <li>Corporate e Real Estate sono i segmenti che il Master Document indica per continuità e replicabilità, con lo stesso decisore e lo stesso problema.</li>
+      <li>I suoi punti di forza (mezzi, referente, report, Carta degli impegni) contano soprattutto per chi gestisce strutture.</li>
+      <li>Enti e privati si raggiungono con pagine e campagne dedicate: chi cerca “giardiniere Varese” non atterra in home.</li>
+      <li>“Giardini da vivere” vive nella pagina ville. Il rebranding del logo lo segue Omar.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section><div class="wrap cols">
+  <div>
+    <div class="mono">03 · Riferimenti</div>
+    <h2 style="margin-top:12px">Da dove viene lo stile</h2>
+    <p class="muted">Studi di interior e architettura su Awwwards: pochi elementi, tanta fotografia, tipografia come protagonista, schede tecniche in monospace, animazioni discrete.</p>
+  </div>
+  <div class="refs">
+    <a href="https://ankestern.com/" target="_blank"><span>Ankestern Interior (Vienna)</span><span>riferimento principale</span></a>
+    <a href="https://www.stooff.com/" target="_blank"><span>STOOFF interior projects</span><span>Awwwards HM</span></a>
+    <a href="https://stillform.homes/" target="_blank"><span>STILL / FORM</span><span>Awwwards HM</span></a>
+    <a href="https://cedarsprings.net/" target="_blank"><span>Cedar Springs Landscapes</span><span>Awwwards HM</span></a>
+    <a href="https://www.sunworkslp.com/" target="_blank"><span>SunWorks Landscape Partners (B2B)</span><span>Nominee</span></a>
+  </div>
+</div></section>
+
+<section><div class="wrap cols3">
+  <div>
+    <div class="mono">04 · Condizione necessaria</div>
+    <h2 style="margin-top:12px">Le foto</h2>
+    <p class="muted">Questo stile regge solo con foto all’altezza. Quelle attuali sono da telefono: nelle bozze le ho uniformate con un leggero trattamento colore, ma per andare online serve lo shooting. Lista minima: 3 cantieri corporate, mezzi al lavoro, squadra, sede e officina, ritratti di Omar ed Emiliano, riprese con il drone.</p>
+  </div>
+  <div>
+    <div class="mono">05 · Da Greentek</div>
+    <h2 style="margin-top:12px">Contenuti</h2>
+    <ul>
+      <li>Scheda dati unica approvata (numeri datati)</li>
+      <li>3 casi studio completi (problema, m², tempi, citazione)</li>
+      <li>Consensi scritti per i marchi clienti</li>
+      <li>Screenshot reali dell’area clienti</li>
+      <li>Ruolo e foto dei referenti</li>
+    </ul>
+  </div>
+  <div>
+    <div class="mono">06 · Da sistemare</div>
+    <h2 style="margin-top:12px">Coerenza</h2>
+    <ul>
+      <li><span class="warn">Numeri incoerenti</span> tra sito, camera di commercio e documenti</li>
+      <li>Link /staging3/ e blog fermo al 2024</li>
+      <li>Scheda duplicata su GuidaGiardini</li>
+      <li>Formato e prezzo del Green Assessment</li>
+      <li>Standard della Carta da validare con l’operativo</li>
+    </ul>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="mono">Aggiornamento 27/11 · Master Document 2027–2030</div>
+  <h2 style="margin-top:12px">Il documento di direzione sposta tre cose</h2>
+  <p class="muted" style="max-width:70ch">Segmenti prioritari Corporate e Real Estate (più Hospitality), territorio esteso a Como e Monza Brianza, comunicazione Problem First con il Green Assessment come primo passo. Decise lato agenzia: categoria “gestione del patrimonio verde”, home per Corporate e Real Estate, via il claim “Ogni fase. Una sola responsabilità.”. Il rebranding del logo lo segue Omar. La home v3 le applica già; da chiudere con lui il formato del Green Assessment e i tempi del logo.</p>
+  <p style="font-size:18px;margin-top:16px"><a href="master-risposte.html"><b>Lettura del Master Document, decisioni e risposte →</b></a></p>
+  <p style="font-size:18px;margin-top:6px"><a href="seo-keyword.html"><b>Ricerca keyword e mappa SEO →</b></a></p>
+</div></section>
+
+<section><div class="wrap">
+  <p class="mono">Prima versione (3 proposte, scartate): <a href="archivio-v1/proposta-a.html">A</a> · <a href="archivio-v1/proposta-b.html">B</a> · <a href="archivio-v1/proposta-c.html">C</a></p>
+</div></section>
+</body>
+</html>
